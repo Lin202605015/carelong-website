@@ -21,7 +21,7 @@ const t = (en: string, es: string) => isEs ? es : en;
         <main class="news-main">
           <!-- Featured Post -->
           <div class="featured-post">
-            <img src="/images/news/featured-v2.webp" alt="Featured Article" style="height:360px;width:100%;object-fit:cover;border-radius:var(--radius-xl);margin-bottom:var(--space-6);" />
+            <img src="/images/news/featured-v2.webp" alt={t('Featured Article', 'Artículo destacado')} style="height:360px;width:100%;object-fit:cover;border-radius:var(--radius-xl);margin-bottom:var(--space-6);" />
             <div class="post-meta">
               <span class="post-category">{t('Industry Insights', 'Perspectivas de la Industria')}</span>
               <time datetime="2026-04-15">{isEs ? '15 de Abril, 2026' : 'April 15, 2026'}</time>
@@ -46,7 +46,7 @@ const t = (en: string, es: string) => isEs ? es : en;
             </article>
 
             <article class="post-card">
-              <img src="/images/news/hub-bolt-failure-v2.webp" alt="Hub Bolt Failure" style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
+              <img src="/images/news/hub-bolt-failure-v2.webp" alt={t('Hub Bolt Failure', 'Fallo de pernos de cubo')} style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
               <div class="post-meta">
                 <span class="post-category">{t('Product Knowledge', 'Conocimiento del Producto')}</span>
                 <time datetime="2026-03-10">{isEs ? '10 de Marzo, 2026' : 'March 10, 2026'}</time>
@@ -56,7 +56,7 @@ const t = (en: string, es: string) => isEs ? es : en;
             </article>
 
             <article class="post-card">
-              <img src="/images/news/cold-heading-vs-machining-v2.webp" alt="Cold Heading vs Machining" style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
+              <img src="/images/news/cold-heading-vs-machining-v2.webp" alt={t('Cold Heading vs Machining', 'Embutición en frío vs mecanizado')} style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
               <div class="post-meta">
                 <span class="post-category">{t('Industry Insights', 'Perspectivas de la Industria')}</span>
                 <time datetime="2026-02-20">{isEs ? '20 de Febrero, 2026' : 'February 20, 2026'}</time>
@@ -66,7 +66,7 @@ const t = (en: string, es: string) => isEs ? es : en;
             </article>
 
             <article class="post-card">
-              <img src="/images/news/production-record-v2.webp" alt="Production Record" style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
+              <img src="/images/news/production-record-v2.webp" alt={t('Production Record', 'Récord de producción')} style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
               <div class="post-meta">
                 <span class="post-category">{t('Company News', 'Noticias de la Empresa')}</span>
                 <time datetime="2026-01-15">{isEs ? '15 de Enero, 2026' : 'January 15, 2026'}</time>

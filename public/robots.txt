@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
 
 # Allow AI search crawlers (ChatGPT / OpenAI)
 User-agent: OAI-SearchBot
@@ -7,8 +9,5 @@ Allow: /
 
 User-agent: GPTBot
 Allow: /
-
-Disallow: /admin/
-Disallow: /thank-you/
 
 Sitemap: https://carelong.com.cn/sitemap.xml

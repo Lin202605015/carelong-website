@@ -3,7 +3,7 @@ Allow: /
 Disallow: /admin/
 Disallow: /thank-you/
 
-# Allow AI search crawlers (ChatGPT / OpenAI)
+# AI search crawlers - allow public pages, block admin/thank-you
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
@@ -14,4 +14,50 @@ Allow: /
 Disallow: /admin/
 Disallow: /thank-you/
 
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: Claude-Web
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: anthropic-ai
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: Applebot
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
+User-agent: CCBot
+Allow: /
+Disallow: /admin/
+Disallow: /thank-you/
+
 Sitemap: https://carelong.com.cn/sitemap.xml
+
+Allow: /llms.txt
+Allow: /llms-full.txt

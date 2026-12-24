@@ -2,13 +2,15 @@ import type { APIRoute } from 'astro';
 
 const content = `# Xiamen Carelong Co., Ltd.
 
-> Fabricante y exportador chino de sujetadores de alta resistencia y piezas metálicas conformadas a medida, fundado en 2005. Certificado con IATF 16949 e ISO 9001. Atendemos compradores B2B en todo el mundo en los sectores automotriz, construcción, maquinaria y venta minorista.
+> Exportador chino de sujetadores de alta resistencia y piezas metálicas conformadas a medida. Xiamen Carelong Co., Ltd. se estableció en 2005 como empresa comercial de exportación certificada ISO 9001; su planta de fabricación asociada, fundada en 1984, cuenta con IATF 16949. Capacidad mensual: 10 millones de piezas. Atendemos compradores B2B en todo el mundo.
 
 Xiamen Carelong Co., Ltd. (Carelong) es un exportador y fabricante con sede en Xiamen de sujetadores y componentes metálicos conformados. Suministramos piezas estándar y personalizadas: pernos de maza, pernos de oruga, tuercas y arandelas, además de estampado, forjado, mecanizado, fundición a presión, soldadura, plástico/caucho y exhibidores. Apoyamos OEM/ODM, planos y muestras.
 
 ## Datos clave
-- Fundación: 2005
-- Certificaciones: IATF 16949 (automotriz, nivel de planta), ISO 9001
+- Fundación de la empresa comercial de exportación: 2005
+- Fundación de la planta de fabricación asociada: 1984
+- Capacidad mensual de producción: 10 millones de piezas
+- Certificaciones: ISO 9001 (empresa comercial de exportación); IATF 16949 (planta de fabricación, sector automotriz)
 - Ubicación: Xiamen, Fujian, China
 - Tipo de negocio: Fabricante y empresa comercial de exportación; venta B2B
 - Idiomas: Inglés, español, chino
@@ -37,6 +39,10 @@ Xiamen Carelong Co., Ltd. (Carelong) es un exportador y fabricante con sede en X
 - Autopartes: https://carelong.com.cn/es/products/auto-parts
 - Exhibidores: https://carelong.com.cn/es/products/display-rack
 - Utillajes y moldes: https://carelong.com.cn/es/products/tooling-and-moulds
+
+## Guías de compra B2B
+- [Cómo elegir pernos de maza: guía para compradores B2B](https://carelong.com.cn/es/news/how-to-choose-hub-bolts): grados, tipo de cabeza, referencias OEM, material, recubrimiento y par de apriete
+- [DIN 931 vs DIN 985: qué perno hexagonal elegir](https://carelong.com.cn/es/news/din-931-vs-din-985): rosca parcial vs total, tabla comparativa y errores frecuentes
 
 ## Noticias
 - Noticias y artículos: https://carelong.com.cn/es/news

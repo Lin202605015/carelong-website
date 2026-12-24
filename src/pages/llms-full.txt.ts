@@ -2,15 +2,17 @@ import type { APIRoute } from 'astro';
 
 const content = `# Xiamen Carelong Co., Ltd. — Complete reference
 
-> Manufacturer and exporter of high-tensile fasteners and custom metal-forming parts, founded 2005 in Xiamen, China. IATF 16949 and ISO 9001 certified. B2B supply worldwide.
+> Exporter and manufacturer of high-tensile fasteners and custom metal-forming parts, founded 2005 in Xiamen, China. ISO 9001 certified export trading company; partner manufacturing facility founded 1984 with IATF 16949. Monthly capacity: 10 million parts. B2B supply worldwide.
 
 ## Company identity
 - Legal name: Xiamen Carelong Co., Ltd.
 - Short name: Carelong
-- Founded: 2005
+- Export trading company founded: 2005
+- Partner manufacturing facility founded: 1984
+- Monthly production capacity: 10 million parts
 - Headquarters: 24/D, Hong Xiang Building, No.258, South Hubin Road, Xiamen, Fujian, China
 - Business model: Manufacturer and export trading company
-- Certifications: IATF 16949 (automotive sector, plant level); ISO 9001 (quality management)
+- Certifications: ISO 9001 (export trading company, quality management); IATF 16949 (manufacturing facility, automotive sector)
 - Service languages: English, Spanish, Chinese
 - Sales contact: Jason@carelong.com.cn, +86-592-5185361
 - Website: https://carelong.com.cn
@@ -34,13 +36,18 @@ Carelong produces and sources standard and custom parts across these families:
 ## Manufacturing and quality
 - In-house lines: metal stamping, high-strength fasteners, metal/plastic/rubber assembly.
 - Partner plants (equity stakes): injection molding, sheet metal, stamping, welding, machining, rubber products — enabling cross-category integrated supply.
-- Quality system: IATF 16949 and ISO 9001; material certificates and inspection available on request.
+- Quality system: ISO 9001 (export trading company) and IATF 16949 (manufacturing facility, automotive); material certificates and inspection available on request.
+- Production capacity: 10 million parts per month.
 - Customization: OEM/ODM, drawings and samples accepted; custom packaging available.
 
 ## Doing business with us
 - MOQ, lead time, samples, payment terms and shipping are described on the FAQ page.
 - Payment, packaging and shipping methods: see https://carelong.com.cn/faq
 - Inquiries: https://carelong.com.cn/contact or Jason@carelong.com.cn
+
+## Buyer's guides (B2B procurement questions)
+- [How to Choose Hub Bolts: A B2B Buying Guide](https://carelong.com.cn/news/how-to-choose-hub-bolts) — strength grades 10.9/12.9, head types, OEM cross-reference, materials and coatings.
+- [DIN 931 vs DIN 985: Which Hex Bolt Fits Your Application?](https://carelong.com.cn/news/din-931-vs-din-985) — partial thread (DIN 931) vs full thread (DIN 985), selection table and common mistakes.
 
 ## Complete page list (English)
 - Home: https://carelong.com.cn/

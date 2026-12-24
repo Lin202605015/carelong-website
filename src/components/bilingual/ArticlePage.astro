@@ -24,6 +24,19 @@ const baseUrl = isEs ? '/es/news' : '/news';
   { label: isEs ? 'Noticias' : 'News', href: baseUrl },
   { label: breadcrumbLabel }
 ]}>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": title,
+    "description": description,
+    "image": new URL(image, 'https://carelong.com.cn').href,
+    "datePublished": date,
+    "dateModified": date,
+    "inLanguage": isEs ? 'es' : 'en',
+    "author": { "@id": "https://carelong.com.cn/#organization" },
+    "publisher": { "@id": "https://carelong.com.cn/#organization" },
+    "mainEntityOfPage": `https://carelong.com.cn${Astro.url.pathname}`
+  })} />
   <article class="news-article">
     <div class="article-hero">
       <div class="container">

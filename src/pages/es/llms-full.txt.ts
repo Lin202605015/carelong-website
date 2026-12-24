@@ -2,15 +2,17 @@ import type { APIRoute } from 'astro';
 
 const content = `# Xiamen Carelong Co., Ltd. — Referencia completa
 
-> Fabricante y exportador de sujetadores de alta resistencia y piezas metálicas conformadas a medida, fundado en 2005 en Xiamen, China. Certificado con IATF 16949 e ISO 9001. Suministro B2B en todo el mundo.
+> Exportador y fabricante de sujetadores de alta resistencia y piezas metálicas conformadas a medida, establecido en 2005 en Xiamen, China. Empresa comercial ISO 9001; planta asociada fundada en 1984 con IATF 16949. Capacidad mensual: 10 millones de piezas. Suministro B2B en todo el mundo.
 
 ## Identidad de la empresa
 - Razón social: Xiamen Carelong Co., Ltd.
 - Nombre corto: Carelong
-- Fundación: 2005
+- Fundación de la empresa comercial de exportación: 2005
+- Fundación de la planta de fabricación asociada: 1984
+- Capacidad mensual de producción: 10 millones de piezas
 - Sede: 24/D, Hong Xiang Building, No.258, South Hubin Road, Xiamen, Fujian, China
 - Modelo de negocio: Fabricante y empresa comercial de exportación
-- Certificaciones: IATF 16949 (sector automotriz, nivel de planta); ISO 9001 (gestión de calidad)
+- Certificaciones: ISO 9001 (empresa comercial de exportación, gestión de calidad); IATF 16949 (planta de fabricación, sector automotriz)
 - Idiomas de atención: Inglés, español, chino
 - Contacto comercial: Jason@carelong.com.cn, +86-592-5185361
 - Sitio web: https://carelong.com.cn
@@ -34,13 +36,18 @@ Carelong produce y suministra piezas estándar y personalizadas en estas familia
 ## Fabricación y calidad
 - Líneas propias: estampado metálico, sujetadores de alta resistencia, ensamble metal/plástico/caucho.
 - Plantas asociadas (con participación): moldeo por inyección, chapa metálica, estampado, soldadura, mecanizado, productos de caucho — permiten suministro integrado multcategoría.
-- Sistema de calidad: IATF 16949 e ISO 9001; certificados de material e inspección disponibles a solicitud.
+- Sistema de calidad: ISO 9001 (empresa comercial de exportación) e IATF 16949 (planta de fabricación, sector automotriz); certificados de material e inspección disponibles a solicitud.
+- Capacidad de producción: 10 millones de piezas al mes.
 - Personalización: OEM/ODM, se aceptan planos y muestras; empaquetado personalizado disponible.
 
 ## Cómo hacer negocios con nosotros
 - MOQ, plazos de entrega, muestras, condiciones de pago y envío se describen en la página de preguntas frecuentes.
 - Condiciones de pago, empaquetado y envío: https://carelong.com.cn/es/faq
 - Consultas: https://carelong.com.cn/es/contact o Jason@carelong.com.cn
+
+## Guías de compra B2B (preguntas frecuentes de compradores)
+- [Cómo elegir pernos de maza: guía para compradores B2B](https://carelong.com.cn/es/news/how-to-choose-hub-bolts) — grados 10.9/12.9, tipos de cabeza, referencias cruzadas OEM, materiales y recubrimientos.
+- [DIN 931 vs DIN 985: qué perno hexagonal elegir](https://carelong.com.cn/es/news/din-931-vs-din-985) — rosca parcial (DIN 931) vs rosca total (DIN 985), tabla comparativa y errores comunes.
 
 ## Listado completo de páginas (español)
 - Inicio: https://carelong.com.cn/es

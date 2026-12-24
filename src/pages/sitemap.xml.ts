@@ -18,6 +18,8 @@ const pages = [
   { url: '/news/hub-bolt-failure-prevention/', lastmod: '2026-09-03', priority: '0.6', changefreq: 'monthly' },
   { url: '/news/cold-heading-vs-machining/', lastmod: '2026-09-03', priority: '0.6', changefreq: 'monthly' },
   { url: '/news/record-annual-production-2025/', lastmod: '2026-09-03', priority: '0.6', changefreq: 'monthly' },
+  { url: '/news/how-to-choose-hub-bolts/', lastmod: '2026-12-24', priority: '0.6', changefreq: 'monthly' },
+  { url: '/news/din-931-vs-din-985/', lastmod: '2026-12-24', priority: '0.6', changefreq: 'monthly' },
   { url: '/faq/', lastmod: '2026-07-03', priority: '0.7', changefreq: 'monthly' },
   // Product category pages
   { url: '/products/', lastmod: '2026-07-03', priority: '0.9', changefreq: 'weekly' },
@@ -63,6 +65,8 @@ const pages = [
   { url: '/es/news/hub-bolt-failure-prevention/', lastmod: '2026-09-03', priority: '0.6', changefreq: 'monthly' },
   { url: '/es/news/cold-heading-vs-machining/', lastmod: '2026-09-03', priority: '0.6', changefreq: 'monthly' },
   { url: '/es/news/record-annual-production-2025/', lastmod: '2026-09-03', priority: '0.6', changefreq: 'monthly' },
+  { url: '/es/news/how-to-choose-hub-bolts/', lastmod: '2026-12-24', priority: '0.6', changefreq: 'monthly' },
+  { url: '/es/news/din-931-vs-din-985/', lastmod: '2026-12-24', priority: '0.6', changefreq: 'monthly' },
   { url: '/es/faq/', lastmod: '2026-07-03', priority: '0.7', changefreq: 'monthly' },
   { url: '/es/products/', lastmod: '2026-07-03', priority: '0.9', changefreq: 'weekly' },
   { url: '/es/products/bolts-and-nuts/', lastmod: '2026-07-03', priority: '0.9', changefreq: 'weekly' },

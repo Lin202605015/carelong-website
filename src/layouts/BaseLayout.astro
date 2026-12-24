@@ -1,259 +1,349 @@
----
-import { productImg } from '../data/productImages';
-interface Props {
-  title: string;
-  description?: string;
-  canonical?: string;
-  noindex?: boolean;
-  breadcrumbs?: Array<{ label: string; href?: string }>;
-  lang?: 'en' | 'es';
-}
-
-const {
-  title,
-  description,
-  canonical,
-  noindex,
-  breadcrumbs,
-  lang = 'en',
-} = Astro.props;
-import { siteConfig } from '../data/site';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
-
-const siteTitle = title.includes(' | ') ? title : `${title} | ${siteConfig.name}`;
-
-// Trim meta description to <=155 chars at a word boundary.
-// Google truncates longer snippets in SERPs anyway, so pre-trimming keeps the
-// displayed snippet clean (no mid-word cut). Applies to both EN and ES.
-function trimMeta(d: string, max = 155): string {
-  if (!d || d.length <= max) return d;
-  const cut = d.slice(0, max);
-  const lastSpace = cut.lastIndexOf(' ');
-  return lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
-}
-const metaDescription = trimMeta(description || siteConfig.description);
-const canonicalURL = canonical ? new URL(canonical, siteConfig.url) : new URL(Astro.url.pathname, siteConfig.url);
-
-// Auto-generate BreadcrumbList from URL pathname when no `breadcrumbs` prop is provided.
-const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
-const isEsPath = pathSegments[0] === 'es';
-const segs = isEsPath ? pathSegments.slice(1) : pathSegments;
-const bcLabels: Record<string, Record<string, string>> = {
-  en: {
-    'about': 'About Us',
-    'quality': 'Quality Control',
-    'capabilities': 'Manufacturing Capabilities',
-    'contact': 'Contact Us',
-    'faq': 'FAQ',
-    'products': 'Products',
-    'bolts-and-nuts': 'Bolts and Nuts',
-    'hub-bolts': 'Hub Bolts',
-    'plow-bolts': 'Plow Bolts',
-    'track-bolts': 'Track Bolts',
-    'segment-bolts': 'Segment Bolts',
-    'nuts': 'Nuts',
-    'stamping-parts': 'Stamping Parts',
-    'track-bushing-and-track-pin': 'Track Bushing and Track Pin',
-
-
-    'die-casting-parts': 'Die Casting Parts',
-    'forging-parts': 'Forging Parts',
-    'machining-parts': 'Machining Parts',
-    'welding-parts': 'Welding Parts',
-    'plastic-rubber-parts': 'Plastic and Rubber Parts',
-    'heavy-equipment-parts': 'Heavy Equipment Parts',
-    'auto-parts': 'Auto Parts',
-    'tooling-and-moulds': 'Tooling and Moulds',
-    'other-parts': 'Other Parts',
-  },
-  es: {
-    'about': 'Sobre Nosotros',
-    'quality': 'Control de Calidad',
-    'capabilities': 'Capacidades de Fabricación',
-    'contact': 'Contáctenos',
-    'faq': 'Preguntas Frecuentes',
-    'products': 'Productos',
-    'bolts-and-nuts': 'Pernos y Tuercas',
-    'hub-bolts': 'Pernos de Maza',
-    'plow-bolts': 'Pernos de Arado',
-    'track-bolts': 'Pernos de Oruga',
-    'segment-bolts': 'Pernos de Segmento',
-    'nuts': 'Tuercas',
-    'stamping-parts': 'Piezas Estampadas',
-    'track-bushing-and-track-pin': 'Buje y Pasador de Oruga',
-
-
-    'die-casting-parts': 'Piezas Fundidas',
-    'forging-parts': 'Piezas Forjadas',
-    'machining-parts': 'Piezas Mecanizadas',
-    'welding-parts': 'Piezas Soldadas',
-    'plastic-rubber-parts': 'Piezas de Plástico y Caucho',
-    'heavy-equipment-parts': 'Repuestos de Maquinaria Pesada',
-    'auto-parts': 'Autopartes',
-    'tooling-and-moulds': 'Herramentales y Moldes',
-    'other-parts': 'Otras Piezas',
-  }
-};
-const autoBreadcrumbs = segs.map((seg, i) => {
-  const prefix = isEsPath ? '/es' : '';
-  const href = prefix + '/' + segs.slice(0, i + 1).join('/');
-  const label = (bcLabels[isEsPath ? 'es' : 'en'][seg] || seg.replace(/-/g, ' '));
-  return { label, href };
-});
-const finalBreadcrumbs = (breadcrumbs !== undefined) ? breadcrumbs : autoBreadcrumbs;
-const hasBreadcrumbs = Array.isArray(finalBreadcrumbs) && finalBreadcrumbs.length > 0;
-
-// Product Schema lookup: auto-add Product JSON-LD for product detail pages (EN/ES share this map).
-const PRODUCT_SCHEMA: Record<string, { en: string; es: string; img: string }> = {
-  'bolts-and-nuts/hub-bolts': { en: 'Hub Bolts', es: 'Pernos de Maza', img: productImg('hubBolt') },
-  'bolts-and-nuts/plow-bolts': { en: 'Plow Bolts', es: 'Pernos de Arado', img: productImg('plowBolt') },
-  'bolts-and-nuts/track-bolts': { en: 'Track Bolts', es: 'Pernos de Oruga', img: productImg('trackBolt') },
-  'bolts-and-nuts/segment-bolts': { en: 'Segment Bolts', es: 'Pernos de Segmento', img: productImg('segmentBolt') },
-  'bolts-and-nuts/hex-nuts': { en: 'Hex Nuts', es: 'Tuercas Hexagonales', img: productImg('hexNut') },
-  'bolts-and-nuts/flange-nuts': { en: 'Flange Nuts', es: 'Tuercas de Brida', img: productImg('flangeNut') },
-  'bolts-and-nuts/nylon-nuts': { en: 'Nylon Nuts', es: 'Tuercas de Nylon', img: productImg('nylonNut') },
-  'bolts-and-nuts/wheel-nuts': { en: 'Wheel Nuts', es: 'Tuercas de Rueda', img: productImg('wheelNut') },
-  'bolts-and-nuts/slotted-nuts': { en: 'Slotted Nuts', es: 'Tuercas Ranuradas', img: productImg('slottedNut') },
-  'die-casting-parts': { en: 'Die Casting Parts', es: 'Piezas de Fundición a Presión', img: productImg('dieCasting') },
-  'forging-parts': { en: 'Forging Parts', es: 'Piezas Forjadas', img: productImg('forging') },
-  'machining-parts': { en: 'Machining Parts', es: 'Piezas Mecanizadas', img: productImg('machining') },
-  'welding-parts': { en: 'Welding Parts', es: 'Piezas Soldadas', img: productImg('welding') },
-  'plastic-rubber-parts': { en: 'Plastic & Rubber Parts', es: 'Piezas de Plástico y Caucho', img: productImg('plasticRubber') },
-  'heavy-equipment-parts': { en: 'Heavy Equipment Parts', es: 'Piezas de Equipo Pesado', img: productImg('heavyEquipment') },
-  'auto-parts': { en: 'Auto Parts', es: 'Autopartes', img: productImg('autoParts') },
-  'other-parts': { en: 'Other Parts', es: 'Otras Piezas', img: productImg('otherParts') },
-  'tooling-and-moulds': { en: 'Tooling & Moulds', es: 'Utillaje y Moldes', img: productImg('tooling') },
-  'track-bushing-and-track-pin': { en: 'Track Bushing and Track Pin', es: 'Buje y Pasador de Oruga', img: productImg('trackBushing') },
-
-  'display-rack/supermarket-display-racks': { en: 'Supermarket Display Racks', es: 'Exhibidores para Supermercados', img: productImg('supermarketRack') },
-  'display-rack/wall-mounted-storage-racks': { en: 'Pegboard & Slatwall Display Racks', es: 'Exhibidores de Pegboard y Slatwall', img: productImg('wallMountedRack') },
-  'display-rack/clothing-display-racks': { en: 'Clothing Display Racks', es: 'Exhibidores de Ropa', img: productImg('clothingRack') },
-  'display-rack/wooden-display-racks': { en: 'Wooden Display Racks', es: 'Exhibidores de Madera', img: productImg('woodenRack') },
-  'display-rack/newspaper-magazine-racks': { en: 'Display Tables & Stands', es: 'Mesas y Soportes de Exhibición', img: productImg('newspaperRack') },
-};
-
-// Resolve current product detail page (exclude /products index & 3 category pages which already have Product schema).
-const productKey = (() => {
-  const parts = Astro.url.pathname.split('/').filter(Boolean);
-  const p = parts[0] === 'es' ? parts.slice(1) : parts;
-  if (p[0] !== 'products' || p.length < 2) return null;
-  const slug = p.slice(1).join('/');
-  return Object.prototype.hasOwnProperty.call(PRODUCT_SCHEMA, slug) ? slug : null;
-})();
-const productInfo = productKey ? PRODUCT_SCHEMA[productKey] : null;
----
-<!DOCTYPE html>
-<html lang={lang}>
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content={metaDescription} />
-  <title>{siteTitle}</title>
-  <link rel="canonical" href={canonicalURL} />
-  <link rel="sitemap" href="/sitemap.xml" />
-  <meta name="generator" content={Astro.generator} />
-  {noindex && <meta name="robots" content="noindex" />}
-
-  <!-- Google tag (gtag.js) - GA4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8B17FN8LEV"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-8B17FN8LEV', {
-      'page_hostname': window.location.hostname,
-      'page_location': window.location.href,
-    });
-  </script>
-  <meta property="og:title" content={siteTitle} />
-  <meta property="og:description" content={metaDescription} />
-  <meta property="og:url" content={canonicalURL} />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta property="og:image" content="https://carelong.com.cn/images/og-image.jpg" />
-  <meta property="og:site_name" content="Xiamen Carelong" />
-  <link rel="icon" type="image/png" href="/images/logo.png" />
-
-  <!-- Alternate language links -->
-  <link rel="alternate" hreflang="en" href={canonical ? canonical : `https://carelong.com.cn${Astro.url.pathname.replace(/^\/es\//, '/')}`} />
-  <link rel="alternate" hreflang="es" href={canonical ? (lang === 'en' ? `https://carelong.com.cn/es${Astro.url.pathname.replace(/^\/(es)?\//, '/')}` : canonical) : `https://carelong.com.cn/es${Astro.url.pathname.replace(/^\/(es)?\//, '/')}`} />
-  <link rel="alternate" hreflang="x-default" href={canonical ? canonical : `https://carelong.com.cn${Astro.url.pathname.replace(/^\/es\//, '/')}`} />
-  
-  <!-- Global Schema.org: Organization + Website -->
-  <script type="application/ld+json" set:html={JSON.stringify({
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://carelong.com.cn/#organization",
-        "name": "Xiamen Carelong Co., Ltd.",
-        "alternateName": "Carelong",
-        "url": "https://carelong.com.cn",
-        "logo": "https://carelong.com.cn/images/logo.png",
-        "description": lang === 'es' ? siteConfig.descriptionEs : siteConfig.description,
-        "foundingDate": "2005",
-        "address": {
-          "@type": "PostalAddress",
-          "streetAddress": "24/D, Hong Xiang Building, No.258, South Hubin Road",
-          "addressLocality": "Xiamen",
-          "addressCountry": "CN"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+86-592-5185361",
-          "email": "Jason@carelong.com.cn",
-          "contactType": "sales",
-          "availableLanguage": ["English", "Chinese", "Spanish"]
-        },
-        "sameAs": ["https://www.linkedin.com/company/xiamen-carelong", "https://www.youtube.com/channel/UCF-M01Bbz0waIdaphthC29w"]
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://carelong.com.cn/#website",
-        "url": "https://carelong.com.cn",
-        "name": "Xiamen Carelong",
-        "publisher": { "@id": "https://carelong.com.cn/#organization" }
-      },
-      {
-        "@type": "WebPage",
-        "@id": canonicalURL.toString() + "#webpage",
-        "url": canonicalURL.toString(),
-        "name": siteTitle,
-        "description": metaDescription,
-        "isPartOf": { "@id": "https://carelong.com.cn/#website" }
-      },
-      ...(hasBreadcrumbs ? [{
-        "@type": "BreadcrumbList",
-        "@id": canonicalURL.toString() + "#breadcrumb",
-        "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": isEsPath ? "Inicio" : "Home", "item": isEsPath ? "https://carelong.com.cn/es" : "https://carelong.com.cn" },
-          ...finalBreadcrumbs.map((b, i) => ({
-            "@type": "ListItem",
-            "position": i + 2,
-            "name": b.label,
-            ...(b.href ? { "item": "https://carelong.com.cn" + b.href } : {})
-          }))
-        ]
-      }] : []),
-      ...(productInfo ? [{
-        "@type": "Product",
-        "@id": canonicalURL.toString() + "#product",
-        "name": isEsPath ? productInfo.es : productInfo.en,
-        "image": new URL(productInfo.img, siteConfig.url).href,
-        "brand": { "@id": "https://carelong.com.cn/#organization" },
-        "manufacturer": { "@id": "https://carelong.com.cn/#organization" },
-        "url": canonicalURL.toString()
-      }] : [])
-    ]
-  })} />
-</head>
-<body>
-  <Header />
-  <main>
-    <slot />
-  </main>
-  <Footer />
-</body>
+---
+import { productImg } from '../data/productImages';
+interface Props {
+  title: string;
+  description?: string;
+  canonical?: string;
+  noindex?: boolean;
+  breadcrumbs?: Array<{ label: string; href?: string }>;
+  lang?: 'en' | 'es';
+}
+
+const {
+  title,
+  description,
+  canonical,
+  noindex,
+  breadcrumbs,
+  lang = 'en',
+} = Astro.props;
+import { siteConfig } from '../data/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+
+const siteTitle = title.includes(' | ') ? title : `${title} | ${siteConfig.name}`;
+
+// Trim meta description to <=155 chars at a word boundary.
+// Google truncates longer snippets in SERPs anyway, so pre-trimming keeps the
+// displayed snippet clean (no mid-word cut). Applies to both EN and ES.
+function trimMeta(d: string, max = 155): string {
+  if (!d || d.length <= max) return d;
+  const cut = d.slice(0, max);
+  const lastSpace = cut.lastIndexOf(' ');
+  return lastSpace > 0 ? cut.slice(0, lastSpace) : cut;
+}
+const metaDescription = trimMeta(description || siteConfig.description);
+const canonicalURL = canonical ? new URL(canonical, siteConfig.url) : new URL(Astro.url.pathname, siteConfig.url);
+
+// Auto-generate BreadcrumbList from URL pathname when no `breadcrumbs` prop is provided.
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const isEsPath = pathSegments[0] === 'es';
+const segs = isEsPath ? pathSegments.slice(1) : pathSegments;
+const bcLabels: Record<string, Record<string, string>> = {
+  en: {
+    'about': 'About Us',
+    'quality': 'Quality Control',
+    'capabilities': 'Manufacturing Capabilities',
+    'contact': 'Contact Us',
+    'faq': 'FAQ',
+    'products': 'Products',
+    'bolts-and-nuts': 'Bolts and Nuts',
+    'hub-bolts': 'Hub Bolts',
+    'plow-bolts': 'Plow Bolts',
+    'track-bolts': 'Track Bolts',
+    'segment-bolts': 'Segment Bolts',
+    'nuts': 'Nuts',
+    'stamping-parts': 'Stamping Parts',
+    'track-bushing-and-track-pin': 'Track Bushing and Track Pin',
+
+
+    'die-casting-parts': 'Die Casting Parts',
+    'forging-parts': 'Forging Parts',
+    'machining-parts': 'Machining Parts',
+    'welding-parts': 'Welding Parts',
+    'plastic-rubber-parts': 'Plastic and Rubber Parts',
+    'heavy-equipment-parts': 'Heavy Equipment Parts',
+    'auto-parts': 'Auto Parts',
+    'tooling-and-moulds': 'Tooling and Moulds',
+    'other-parts': 'Other Parts',
+  },
+  es: {
+    'about': 'Sobre Nosotros',
+    'quality': 'Control de Calidad',
+    'capabilities': 'Capacidades de Fabricación',
+    'contact': 'Contáctenos',
+    'faq': 'Preguntas Frecuentes',
+    'products': 'Productos',
+    'bolts-and-nuts': 'Pernos y Tuercas',
+    'hub-bolts': 'Pernos de Maza',
+    'plow-bolts': 'Pernos de Arado',
+    'track-bolts': 'Pernos de Oruga',
+    'segment-bolts': 'Pernos de Segmento',
+    'nuts': 'Tuercas',
+    'stamping-parts': 'Piezas Estampadas',
+    'track-bushing-and-track-pin': 'Buje y Pasador de Oruga',
+
+
+    'die-casting-parts': 'Piezas Fundidas',
+    'forging-parts': 'Piezas Forjadas',
+    'machining-parts': 'Piezas Mecanizadas',
+    'welding-parts': 'Piezas Soldadas',
+    'plastic-rubber-parts': 'Piezas de Plástico y Caucho',
+    'heavy-equipment-parts': 'Repuestos de Maquinaria Pesada',
+    'auto-parts': 'Autopartes',
+    'tooling-and-moulds': 'Herramentales y Moldes',
+    'other-parts': 'Otras Piezas',
+  }
+};
+const autoBreadcrumbs = segs.map((seg, i) => {
+  const prefix = isEsPath ? '/es' : '';
+  const href = prefix + '/' + segs.slice(0, i + 1).join('/');
+  const label = (bcLabels[isEsPath ? 'es' : 'en'][seg] || seg.replace(/-/g, ' '));
+  return { label, href };
+});
+const finalBreadcrumbs = (breadcrumbs !== undefined) ? breadcrumbs : autoBreadcrumbs;
+const hasBreadcrumbs = Array.isArray(finalBreadcrumbs) && finalBreadcrumbs.length > 0;
+
+// Product Schema lookup: auto-add Product JSON-LD for product detail pages (EN/ES share this map).
+const PRODUCT_SCHEMA: Record<string, { en: string; es: string; img: string }> = {
+  'bolts-and-nuts/hub-bolts': { en: 'Hub Bolts', es: 'Pernos de Maza', img: productImg('hubBolt') },
+  'bolts-and-nuts/plow-bolts': { en: 'Plow Bolts', es: 'Pernos de Arado', img: productImg('plowBolt') },
+  'bolts-and-nuts/track-bolts': { en: 'Track Bolts', es: 'Pernos de Oruga', img: productImg('trackBolt') },
+  'bolts-and-nuts/segment-bolts': { en: 'Segment Bolts', es: 'Pernos de Segmento', img: productImg('segmentBolt') },
+  'bolts-and-nuts/hex-nuts': { en: 'Hex Nuts', es: 'Tuercas Hexagonales', img: productImg('hexNut') },
+  'bolts-and-nuts/flange-nuts': { en: 'Flange Nuts', es: 'Tuercas de Brida', img: productImg('flangeNut') },
+  'bolts-and-nuts/nylon-nuts': { en: 'Nylon Nuts', es: 'Tuercas de Nylon', img: productImg('nylonNut') },
+  'bolts-and-nuts/wheel-nuts': { en: 'Wheel Nuts', es: 'Tuercas de Rueda', img: productImg('wheelNut') },
+  'bolts-and-nuts/slotted-nuts': { en: 'Slotted Nuts', es: 'Tuercas Ranuradas', img: productImg('slottedNut') },
+  'die-casting-parts': { en: 'Die Casting Parts', es: 'Piezas de Fundición a Presión', img: productImg('dieCasting') },
+  'forging-parts': { en: 'Forging Parts', es: 'Piezas Forjadas', img: productImg('forging') },
+  'machining-parts': { en: 'Machining Parts', es: 'Piezas Mecanizadas', img: productImg('machining') },
+  'welding-parts': { en: 'Welding Parts', es: 'Piezas Soldadas', img: productImg('welding') },
+  'plastic-rubber-parts': { en: 'Plastic & Rubber Parts', es: 'Piezas de Plástico y Caucho', img: productImg('plasticRubber') },
+  'heavy-equipment-parts': { en: 'Heavy Equipment Parts', es: 'Piezas de Equipo Pesado', img: productImg('heavyEquipment') },
+  'auto-parts': { en: 'Auto Parts', es: 'Autopartes', img: productImg('autoParts') },
+  'other-parts': { en: 'Other Parts', es: 'Otras Piezas', img: productImg('otherParts') },
+  'tooling-and-moulds': { en: 'Tooling & Moulds', es: 'Utillaje y Moldes', img: productImg('tooling') },
+  'track-bushing-and-track-pin': { en: 'Track Bushing and Track Pin', es: 'Buje y Pasador de Oruga', img: productImg('trackBushing') },
+
+  'display-rack/supermarket-display-racks': { en: 'Supermarket Display Racks', es: 'Exhibidores para Supermercados', img: productImg('supermarketRack') },
+  'display-rack/wall-mounted-storage-racks': { en: 'Pegboard & Slatwall Display Racks', es: 'Exhibidores de Pegboard y Slatwall', img: productImg('wallMountedRack') },
+  'display-rack/clothing-display-racks': { en: 'Clothing Display Racks', es: 'Exhibidores de Ropa', img: productImg('clothingRack') },
+  'display-rack/wooden-display-racks': { en: 'Wooden Display Racks', es: 'Exhibidores de Madera', img: productImg('woodenRack') },
+  'display-rack/newspaper-magazine-racks': { en: 'Display Tables & Stands', es: 'Mesas y Soportes de Exhibición', img: productImg('newspaperRack') },
+};
+
+// Resolve current product detail page (exclude /products index & 3 category pages which already have Product schema).
+const productKey = (() => {
+  const parts = Astro.url.pathname.split('/').filter(Boolean);
+  const p = parts[0] === 'es' ? parts.slice(1) : parts;
+  if (p[0] !== 'products' || p.length < 2) return null;
+  const slug = p.slice(1).join('/');
+  return Object.prototype.hasOwnProperty.call(PRODUCT_SCHEMA, slug) ? slug : null;
+})();
+const productInfo = productKey ? PRODUCT_SCHEMA[productKey] : null;
+// Fix hreflang for /es root (previous regex left '/es' unchanged, producing /es/es 404).
+const pathNoEs = Astro.url.pathname.replace(/^\/es(?=\/|$)/, '') || '/';
+const enHref = canonical ? canonical : `https://carelong.com.cn${pathNoEs}`;
+const esPath = pathNoEs === '/' ? '' : pathNoEs;
+const esHref = canonical
+  ? (lang === 'en' ? `https://carelong.com.cn/es${esPath}` : canonical)
+  : `https://carelong.com.cn/es${esPath}`;
+
+// Citable facts & Q&A blocks for product detail pages (GEO/AEO, EN/ES).
+const productFaq = productInfo ? (() => {
+  const pname = isEsPath ? productInfo.es : productInfo.en;
+  if (isEsPath) {
+    return {
+      heading: 'Datos Rápidos y Preguntas Frecuentes',
+      facts: [
+        'Empresa: Xiamen Carelong Co., Ltd., establecida en 2005 en Xiamen (China); planta de fabricación asociada fundada en 1984.',
+        'Certificaciones: ISO 9001 (empresa comercial de exportación); IATF 16949 (planta de fabricación, sector automotriz).',
+        'Capacidad de producción: 10 millones de piezas al mes; pedidos OEM/ODM según planos o muestras.',
+        'Suministro B2B a más de 32 países; consultas: Jason@carelong.com.cn, +86-592-5185361.'
+      ],
+      qa: [
+        { q: `¿Quién fabrica y suministra ${pname}?`, a: `Xiamen Carelong Co., Ltd., establecida en 2005 en Xiamen (China), suministra ${pname} a compradores B2B en todo el mundo, con producción en su planta asociada fundada en 1984.` },
+        { q: `¿Qué certificaciones cubren la producción de ${pname}?`, a: `La empresa comercial de exportación cuenta con ISO 9001 y la planta de fabricación posee IATF 16949 para el sector automotriz. Certificados de material e informes de inspección disponibles a solicitud.` },
+        { q: `¿Cuál es la capacidad mensual y el servicio OEM para ${pname}?`, a: `La capacidad de producción es de 10 millones de piezas al mes. Aceptamos pedidos OEM/ODM a partir de planos o muestras; consulte MOQ y plazos en /es/faq o solicite una cotización en /es/contact.` }
+      ]
+    };
+  }
+  return {
+    heading: 'Quick Facts & Answers',
+    facts: [
+      'Company: Xiamen Carelong Co., Ltd., established 2005 in Xiamen, China; partner manufacturing facility founded in 1984.',
+      'Certifications: ISO 9001 (export trading company); IATF 16949 (manufacturing facility, automotive sector).',
+      'Production capacity: 10 million parts per month; OEM/ODM orders accepted from drawings or samples.',
+      'B2B supply to 32+ countries; inquiries: Jason@carelong.com.cn, +86-592-5185361.'
+    ],
+    qa: [
+      { q: `Who manufactures and supplies ${pname}?`, a: `Xiamen Carelong Co., Ltd., established in 2005 in Xiamen, China, supplies ${pname} to B2B buyers worldwide, produced at its partner manufacturing facility founded in 1984.` },
+      { q: `What certifications cover ${pname} production?`, a: `Our export trading company holds ISO 9001, and our manufacturing facility holds IATF 16949 for automotive production. Material certificates and inspection reports are available on request.` },
+      { q: `What is the monthly capacity and OEM service for ${pname}?`, a: `Monthly production capacity is 10 million parts. We accept OEM/ODM orders from drawings or samples; see /faq for MOQ and lead time, or request a quote at /contact.` }
+    ]
+  };
+})() : null;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={metaDescription} />
+  <title>{siteTitle}</title>
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="sitemap" href="/sitemap.xml" />
+  <meta name="generator" content={Astro.generator} />
+  {noindex && <meta name="robots" content="noindex" />}
+
+  <!-- Google tag (gtag.js) - GA4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8B17FN8LEV"></script>
+  <script is:inline>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8B17FN8LEV', {
+      'page_hostname': window.location.hostname,
+      'page_location': window.location.href,
+    });
+  </script>
+  <meta property="og:title" content={siteTitle} />
+  <meta property="og:description" content={metaDescription} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta property="og:image" content="https://carelong.com.cn/images/og-image.jpg" />
+  <meta property="og:site_name" content="Xiamen Carelong" />
+  <link rel="icon" type="image/png" href="/images/logo.png" />
+
+  <!-- Alternate language links -->
+  <link rel="alternate" hreflang="en" href={enHref} />
+  <link rel="alternate" hreflang="es" href={esHref} />
+  <link rel="alternate" hreflang="x-default" href={enHref} />
+  
+  <!-- Global Schema.org: Organization + Website -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://carelong.com.cn/#organization",
+        "name": "Xiamen Carelong Co., Ltd.",
+        "alternateName": "Carelong",
+        "url": "https://carelong.com.cn",
+        "logo": "https://carelong.com.cn/images/logo.png",
+        "description": lang === 'es'
+          ? "Xiamen Carelong Co., Ltd. se estableció en 2005 en Xiamen como empresa comercial de exportación certificada ISO 9001; su planta de fabricación asociada, fundada en 1984, cuenta con IATF 16949. Capacidad: 10 millones de piezas al mes."
+          : "Xiamen Carelong Co., Ltd. was established in 2005 in Xiamen as an ISO 9001 certified export trading company; its manufacturing facility, founded in 1984, holds IATF 16949. Capacity: 10 million parts per month.",
+        "foundingDate": "2005",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "24/D, Hong Xiang Building, No.258, South Hubin Road",
+          "addressLocality": "Xiamen",
+          "addressCountry": "CN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+86-592-5185361",
+          "email": "Jason@carelong.com.cn",
+          "contactType": "sales",
+          "availableLanguage": ["English", "Chinese", "Spanish"]
+        },
+        "additionalProperty": [
+          { "@type": "PropertyValue", "name": "Export company founded", "value": "2005" },
+          { "@type": "PropertyValue", "name": "Manufacturing facility founded", "value": "1984" },
+          { "@type": "PropertyValue", "name": "Monthly production capacity", "value": "10 million parts per month" },
+          { "@type": "PropertyValue", "name": "Certifications", "value": "ISO 9001 (export trading company); IATF 16949 (manufacturing facility, automotive)" }
+        ],
+        "sameAs": ["https://www.linkedin.com/company/xiamen-carelong", "https://www.youtube.com/channel/UCF-M01Bbz0waIdaphthC29w"]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://carelong.com.cn/#website",
+        "url": "https://carelong.com.cn",
+        "name": "Xiamen Carelong",
+        "publisher": { "@id": "https://carelong.com.cn/#organization" }
+      },
+      {
+        "@type": "WebPage",
+        "@id": canonicalURL.toString() + "#webpage",
+        "url": canonicalURL.toString(),
+        "name": siteTitle,
+        "description": metaDescription,
+        "isPartOf": { "@id": "https://carelong.com.cn/#website" }
+      },
+      ...(hasBreadcrumbs ? [{
+        "@type": "BreadcrumbList",
+        "@id": canonicalURL.toString() + "#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": isEsPath ? "Inicio" : "Home", "item": isEsPath ? "https://carelong.com.cn/es" : "https://carelong.com.cn" },
+          ...finalBreadcrumbs.map((b, i) => ({
+            "@type": "ListItem",
+            "position": i + 2,
+            "name": b.label,
+            ...(b.href ? { "item": "https://carelong.com.cn" + b.href } : {})
+          }))
+        ]
+      }] : []),
+      ...(productInfo ? [{
+        "@type": "Product",
+        "@id": canonicalURL.toString() + "#product",
+        "name": isEsPath ? productInfo.es : productInfo.en,
+        "image": new URL(productInfo.img, siteConfig.url).href,
+        "brand": { "@id": "https://carelong.com.cn/#organization" },
+        "manufacturer": { "@id": "https://carelong.com.cn/#organization" },
+        "url": canonicalURL.toString()
+      }] : []),
+      ...(productFaq ? [{
+        "@type": "FAQPage",
+        "@id": canonicalURL.toString() + "#faq",
+        "mainEntity": productFaq.qa.map(item => ({
+          "@type": "Question",
+          "name": item.q,
+          "acceptedAnswer": { "@type": "Answer", "text": item.a }
+        }))
+      }] : [])
+    ]
+  })} />
+</head>
+<body>
+  <Header />
+  <main>
+    <slot />
+    {productFaq && (
+      <section class="geo-facts" aria-label={productFaq.heading}>
+        <div class="container">
+          <h2>{productFaq.heading}</h2>
+          <ul class="geo-facts-list">
+            {productFaq.facts.map(fact => <li>{fact}</li>)}
+          </ul>
+          <div class="geo-faq-grid">
+            {productFaq.qa.map(item => (
+              <div class="geo-faq-item">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+  <Footer />
+</body>
 </html>
+
+<style>
+.geo-facts { background: var(--color-bg-alt); border-top: 1px solid var(--color-border); padding: var(--space-8) 0; }
+.geo-facts h2 { font-size: 1.25rem; margin-bottom: var(--space-4); }
+.geo-facts-list { list-style: none; padding: 0; margin: 0 0 var(--space-5); display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-2) var(--space-6); }
+.geo-facts-list li { font-size: 0.875rem; line-height: 1.5; padding-left: 1rem; position: relative; color: var(--color-text-light); }
+.geo-facts-list li::before { content: '•'; position: absolute; left: 0; color: var(--color-primary); font-weight: 700; }
+.geo-faq-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.geo-faq-item { background: #fff; border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-4); }
+.geo-faq-item h3 { font-size: 0.9375rem; font-weight: 700; margin-bottom: var(--space-2); line-height: 1.4; }
+.geo-faq-item p { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-light); margin: 0; }
+@media (max-width: 768px) { .geo-facts-list, .geo-faq-grid { grid-template-columns: 1fr; } }
+</style>

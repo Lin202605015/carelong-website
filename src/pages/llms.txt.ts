@@ -2,13 +2,15 @@ import type { APIRoute } from 'astro';
 
 const content = `# Xiamen Carelong Co., Ltd.
 
-> A Chinese manufacturer and exporter of high-tensile fasteners and custom metal-forming parts, founded in 2005. IATF 16949 and ISO 9001 certified. Serving B2B buyers worldwide in automotive, construction, machinery and retail.
+> A Chinese exporter of high-tensile fasteners and custom metal-forming parts. Xiamen Carelong Co., Ltd. was established in 2005 as an ISO 9001 certified export trading company; its partner manufacturing facility was founded in 1984 and holds IATF 16949. Monthly production capacity: 10 million parts. Serving B2B buyers worldwide.
 
 Xiamen Carelong Co., Ltd. (Carelong) is a Xiamen-based exporter and manufacturer of fasteners and metal-formed components. We supply standard and custom parts: hub bolts, track bolts, nuts and washers, plus stamping, forging, machining, die casting, welding, plastic/rubber and display rack products. We support OEM/ODM, drawings and samples.
 
 ## Key facts
-- Founded: 2005
-- Certifications: IATF 16949 (automotive, plant level), ISO 9001
+- Export trading company founded: 2005
+- Partner manufacturing facility founded: 1984
+- Monthly production capacity: 10 million parts
+- Certifications: ISO 9001 (export trading company); IATF 16949 (manufacturing facility, automotive)
 - Location: Xiamen, Fujian, China
 - Business type: Manufacturer and trading company; B2B export
 - Languages: English, Spanish, Chinese
@@ -37,6 +39,10 @@ Xiamen Carelong Co., Ltd. (Carelong) is a Xiamen-based exporter and manufacturer
 - [Heavy equipment parts](https://carelong.com.cn/products/heavy-equipment-parts): parts for heavy machinery
 - [Display racks](https://carelong.com.cn/products/display-rack): retail and supermarket display racks
 - [Tooling and moulds](https://carelong.com.cn/products/tooling-and-moulds): tooling and moulds
+
+## Buyer's guides
+- [How to Choose Hub Bolts: A B2B Buying Guide](https://carelong.com.cn/news/how-to-choose-hub-bolts): grade, head type, OEM cross-reference, material, coating and torque checks
+- [DIN 931 vs DIN 985: Which Hex Bolt Fits Your Application?](https://carelong.com.cn/news/din-931-vs-din-985): partial vs full thread, clamping, standards and selection table
 
 ## News and insights
 - [News](https://carelong.com.cn/news): industry articles on fasteners and metal forming

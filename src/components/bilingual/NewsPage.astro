@@ -74,6 +74,26 @@ const t = (en: string, es: string) => isEs ? es : en;
               <h3><a href={isEs ? '/es/news/record-annual-production-2025' : '/news/record-annual-production-2025'}>{t('Carelong Achieves Record Annual Production of 120 Million Parts in 2025', 'Carelong Alcanza Producción Anual Récord de 120 Millones de Piezas en 2025')}</a></h3>
               <p>{t('Reflecting on a record year: we produced over 120 million auto parts in 2025, serving clients in 32 countries. Thank you to our team and partners for making this possible.', 'Reflexionando sobre un año récord: produjimos más de 120 millones de piezas de automóviles en 2025, sirviendo a clientes en 32 países. Gracias a nuestro equipo y socios por hacer esto posible.')}</p>
             </article>
+
+            <article class="post-card">
+              <img src="/images/news/hub-bolt-failure-v2.webp" alt={t('Hub Bolt Selection Guide', 'Guía de selección de pernos de maza')} style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
+              <div class="post-meta">
+                <span class="post-category">{t("Buyer's Guide", 'Guía de Compra')}</span>
+                <time datetime="2026-12-24">{isEs ? '24 de Diciembre, 2026' : 'December 24, 2026'}</time>
+              </div>
+              <h3><a href={isEs ? '/es/news/how-to-choose-hub-bolts' : '/news/how-to-choose-hub-bolts'}>{t('How to Choose Hub Bolts: A B2B Buying Guide', 'Cómo elegir pernos de maza: guía para compradores B2B')}</a></h3>
+              <p>{t('Seven-point checklist covering grades 10.9/12.9, head types, OEM cross-reference, materials, coatings and torque.', 'Lista de verificación en siete puntos: grados 10.9/12.9, tipos de cabeza, referencias OEM, materiales, recubrimientos y par de apriete.')}</p>
+            </article>
+
+            <article class="post-card">
+              <img src="/images/news/cold-heading-vs-machining-v2.webp" alt={t('DIN 931 vs DIN 985 Comparison', 'Comparativa DIN 931 vs DIN 985')} style="height:180px;width:100%;object-fit:cover;border-radius:var(--radius-md);margin-bottom:var(--space-4);" />
+              <div class="post-meta">
+                <span class="post-category">{t("Buyer's Guide", 'Guía de Compra')}</span>
+                <time datetime="2026-12-24">{isEs ? '24 de Diciembre, 2026' : 'December 24, 2026'}</time>
+              </div>
+              <h3><a href={isEs ? '/es/news/din-931-vs-din-985' : '/news/din-931-vs-din-985'}>{t('DIN 931 vs DIN 985: Hex Bolts, Full Thread and Nylon Lock Nuts Explained', 'DIN 931 vs DIN 985: pernos hexagonales, rosca total y tuercas con inserto de nilón')}</a></h3>
+              <p>{t('DIN 931 is a partial-thread hex bolt, DIN 933 is full-thread, and DIN 985 is a nylon lock nut — a practical comparison table for buyers.', 'DIN 931 es un perno hexagonal de rosca parcial, DIN 933 de rosca total y DIN 985 una tuerca con inserto de nilón: tabla comparativa práctica.')}</p>
+            </article>
           </div>
         </main>
 
@@ -85,6 +105,7 @@ const t = (en: string, es: string) => isEs ? es : en;
               <li><a href={isEs ? '/es/news/future-of-commercial-vehicle-fasteners' : '/news/future-of-commercial-vehicle-fasteners'}>{t('Industry Insights', 'Perspectivas de la Industria')} <span>(2)</span></a></li>
               <li><a href={isEs ? '/es/news/hot-forging-line-expansion' : '/news/hot-forging-line-expansion'}>{t('Company News', 'Noticias de la Empresa')} <span>(2)</span></a></li>
               <li><a href={isEs ? '/es/news/hub-bolt-failure-prevention' : '/news/hub-bolt-failure-prevention'}>{t('Product Knowledge', 'Conocimiento del Producto')} <span>(1)</span></a></li>
+              <li><a href={isEs ? '/es/news/how-to-choose-hub-bolts' : '/news/how-to-choose-hub-bolts'}>{t("Buyer's Guide", 'Guía de Compra')} <span>(2)</span></a></li>
             </ul>
           </div>
 
@@ -124,6 +145,20 @@ const t = (en: string, es: string) => isEs ? es : en;
                 <div>
                   <a href={isEs ? '/es/news/record-annual-production-2025' : '/news/record-annual-production-2025'}>{t('Carelong Achieves Record Annual Production of 120 Million Parts in 2025', 'Carelong Alcanza Producción Anual Récord de 120 Millones de Piezas en 2025')}</a>
                   <span class="popular-date">{isEs ? '15 de Enero, 2026' : 'January 15, 2026'}</span>
+                </div>
+              </li>
+              <li>
+                <span class="popular-num">06</span>
+                <div>
+                  <a href={isEs ? '/es/news/how-to-choose-hub-bolts' : '/news/how-to-choose-hub-bolts'}>{t('How to Choose Hub Bolts: A B2B Buying Guide', 'Cómo elegir pernos de maza: guía para compradores B2B')}</a>
+                  <span class="popular-date">{isEs ? '24 de Diciembre, 2026' : 'December 24, 2026'}</span>
+                </div>
+              </li>
+              <li>
+                <span class="popular-num">07</span>
+                <div>
+                  <a href={isEs ? '/es/news/din-931-vs-din-985' : '/news/din-931-vs-din-985'}>{t('DIN 931 vs DIN 985: Hex Bolts, Full Thread and Nylon Lock Nuts Explained', 'DIN 931 vs DIN 985: pernos hexagonales, rosca total y tuercas con inserto de nilón')}</a>
+                  <span class="popular-date">{isEs ? '24 de Diciembre, 2026' : 'December 24, 2026'}</span>
                 </div>
               </li>
             </ul>

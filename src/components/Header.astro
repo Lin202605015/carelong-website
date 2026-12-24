@@ -6,7 +6,7 @@ import { siteConfig } from '../data/site';
 const pathname = Astro.url.pathname;
 const currentLang: 'en' | 'es' = pathname.startsWith('/es') ? 'es' : 'en';
 const otherLang: 'en' | 'es' = currentLang === 'en' ? 'es' : 'en';
-const currentPath = pathname.replace(/^\/(es)?\//, '/'); // strip lang prefix
+const currentPath = pathname.replace(/^\/es(?=\/|$)/, '') || '/'; // strip lang prefix (handles /es root)
 ---
 
 <header class="site-header">
